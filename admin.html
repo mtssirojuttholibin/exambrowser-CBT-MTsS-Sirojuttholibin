@@ -65,6 +65,7 @@
       font-size: 13px;
       text-align: center;
       min-height: 18px;
+      line-height: 1.4;
     }
     .ok { color: #34d399; }
     .err { color: #f87171; }
@@ -81,7 +82,7 @@
     </div>
 
     <label for="pin-admin">PIN Admin</label>
-    <input type="password" id="pin-admin" placeholder="Masukkan PIN Admin">
+    <input type="password" id="pin-admin" placeholder="Masukkan PIN Admin (bawaan: admin2026)">
 
     <label for="pass-baru">Password Pengawas Baru</label>
     <input type="text" id="pass-baru" placeholder="Contoh: MTSS2026">
@@ -98,22 +99,21 @@
     const passSekarangEl = document.getElementById("pass-sekarang");
     const statusEl = document.getElementById("status");
 
-    function muatPassword() {
-      fetch(GAS_WEBAPP_URL + "?action=getPassword")
-        .then(res => res.json())
-        .then(data => {
-          if (data.status === "ok") {
-            passSekarangEl.textContent = data.password;
-          } else {
-            passSekarangEl.textContent = "Gagal memuat";
-          }
-        })
-        .catch(() => {
-          passSekarangEl.textContent = "Gagal terhubung";
-        });
+    async function muatPassword() {
+      try {
+        const res = await fetch(GAS_WEBAPP_URL + "?action=getPassword&t=" + Date.now());
+        const data = await res.json();
+        if (data.status === "ok") {
+          passSekarangEl.textContent = data.password;
+        } else {
+          passSekarangEl.textContent = "Gagal memuat";
+        }
+      } catch (err) {
+        passSekarangEl.textContent = "Gagal terhubung";
+      }
     }
 
-    function simpanPassword() {
+    async function simpanPassword() {
       const pin = document.getElementById("pin-admin").value.trim();
       const passwordBaru = document.getElementById("pass-baru").value.trim();
 
@@ -126,27 +126,31 @@
       statusEl.className = "";
       statusEl.textContent = "Menyimpan...";
 
-      fetch(GAS_WEBAPP_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "updatePassword",
-          pin: pin,
-          passwordBaru: passwordBaru
-        })
-      }).then(() => {
-        statusEl.className = "ok";
-        statusEl.textContent = "Permintaan terkirim! Memperbarui tampilan...";
-        document.getElementById("pass-baru").value = "";
-        setTimeout(() => {
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "updatePassword",
+            pin: pin,
+            passwordBaru: passwordBaru
+          })
+        });
+        const data = await res.json();
+
+        if (data.result === "success") {
+          statusEl.className = "ok";
+          statusEl.textContent = "✅ " + data.message;
+          document.getElementById("pass-baru").value = "";
           muatPassword();
-          statusEl.textContent = "Password diperbarui (pastikan PIN Admin benar).";
-        }, 1200);
-      }).catch(() => {
+        } else {
+          statusEl.className = "err";
+          statusEl.textContent = "❌ " + (data.message || "Gagal menyimpan password.");
+        }
+      } catch (err) {
         statusEl.className = "err";
-        statusEl.textContent = "Gagal mengirim perubahan.";
-      });
+        statusEl.textContent = "❌ Gagal terhubung ke Apps Script. Pastikan URL /exec benar & sudah Deploy Versi Baru (Siapa saja).";
+      }
     }
 
     muatPassword();
