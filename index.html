@@ -224,12 +224,12 @@
   <script>
     // ================= PENGATURAN (UBAH DI SINI) =================
     const LINK_UJIAN = "https://mtssirojuttholibin.sch.id/peserta-didik"; // Ganti dengan link soalmu
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxmFMsPjCBQZQ3U5Liqol0x2wd8G7AYJ6nZRu2JiqWfRswSoMomsG6QlGXfqBxZHCE/exec"; // Ganti dengan URL Deployment Apps Script (/exec)
-    const DURASI_MENIT = 60; // Durasi ujian dalam menit (contoh: 60 = 1 jam, 90 = 1,5 jam)
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz5QY4x0BSg3r5a1c0sJB-sz-2aj2mNyG2Otn42k6IvuUaBXXEfK52bTLblu4zUW6Hx/exec"; // Ganti dengan URL Deployment Apps Script (/exec)
+    const DURASI_MENIT = 60; // Durasi ujian dalam menit
     const MAKS_PELANGGARAN = 3;
-    const PASSWORD_PENGAWAS = "AdminUjian07!"; // Ganti password pengawas
     // =============================================================
 
+    let passwordAktif = "12345"; // Cadangan sementara jika internet lambat
     let ujianAktif = false;
     let jumlahPelanggaran = 0;
     let sedangTerkunciPermanen = false;
@@ -253,6 +253,20 @@
     const unlockActions = document.getElementById("unlock-actions");
     const adminUnlock = document.getElementById("admin-unlock");
     const adminPass = document.getElementById("admin-pass");
+
+    // Otomatis ambil password terbaru dari Google Sheets saat halaman dibuka
+    function sinkronPassword() {
+      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("ISI_URL_WEB_APP_MU")) return;
+      fetch(GAS_WEBAPP_URL + "?action=getPassword")
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.password) {
+            passwordAktif = String(data.password);
+          }
+        })
+        .catch(() => {});
+    }
+    sinkronPassword();
 
     function aktifkanFullscreen() {
       const el = document.documentElement;
@@ -287,7 +301,6 @@
         sisaDetik--;
         timerBadge.textContent = formatWaktu(Math.max(0, sisaDetik));
 
-        // Peringatan merah berkedip jika sisa waktu <= 5 menit (300 detik)
         if (sisaDetik <= 300) {
           timerBadge.classList.add("warning");
         }
@@ -321,6 +334,7 @@
         return;
       }
 
+      sinkronPassword(); // Ambil ulang password terbaru saat tombol Mulai ditekan
       ujianAktif = true;
       studentInfo.textContent = `${namaSiswa} (${kelasSiswa})`;
       aktifkanFullscreen();
@@ -412,7 +426,7 @@
     }
 
     function cekPasswordAdmin() {
-      if (adminPass.value === PASSWORD_PENGAWAS) {
+      if (adminPass.value === passwordAktif) {
         adminPass.value = "";
         if (modeKeluar || waktuHabis) {
           ujianAktif = false;
