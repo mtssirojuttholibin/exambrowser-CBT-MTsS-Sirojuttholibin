@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ExamBrowser Web - Anti Curang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      overflow: hidden;
+    }
+
+    /* Layar Awal Sebelum Ujian */
+    #start-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+      text-align: center;
+      background: #1e293b;
+      color: white;
+    }
+    #start-screen h2 { margin-bottom: 8px; }
+    #start-screen p { color: #cbd5e1; max-width: 400px; font-size: 14px; line-height: 1.5; margin-top: 0; }
+    .form-box {
+      width: 100%;
+      max-width: 340px;
+      margin-top: 15px;
+      text-align: left;
+    }
+    .form-box label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      margin-top: 12px;
+    }
+    .form-box input,
+    .form-box select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+      background-color: white;
+      color: #0f172a;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background-color: #10b981;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 340px;
+    }
+    .btn:active { background-color: #059669; }
+    .btn-danger {
+      background-color: #ef4444;
+      padding: 7px 12px;
+      font-size: 12px;
+      margin: 0;
+      width: auto;
+    }
+
+    /* Bar Atas Saat Ujian */
+    #exam-bar {
+      display: none;
+      height: 54px;
+      background-color: #0f172a;
+      color: white;
+      padding: 0 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 6px;
+    }
+    #student-info {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 30%;
+      color: #cbd5e1;
+    }
+    #timer-badge {
+      background: #10b981;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #timer-badge.warning {
+      background: #ef4444;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    #violation-badge {
+      background: #f59e0b;
+      color: #000;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Area Soal */
+    #exam-frame {
+      display: none;
+      width: 100%;
+      height: calc(100vh - 54px);
+      border: none;
+      background: white;
+    }
+
+    /* Layar Peringatan / Terkunci */
+    #lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      color: white;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+    }
+    #lock-overlay h1 { color: #ef4444; margin-bottom: 10px; }
+    #lock-overlay input {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 15px;
+      width: 220px;
+      text-align: center;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+  <!-- 1. LAYAR MULAI -->
+  <div id="start-screen">
+    <h2>Mode Ujian Aman</h2>
+    <p>
+      Jangan keluar, pindah tab, atau buka aplikasi lain.<br>
+      Setiap pelanggaran tercatat otomatis ke pengawas.<br>
+      Batas maksimal: <b>3 kali pelanggaran</b>.
+    </p>
+
+    <div class="form-box">
+      <label for="input-nama">Nama Lengkap</label>
+      <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso" required>
+
+      <label for="input-kelas">Kelas</label>
+      <select id="input-kelas" required>
+        <option value="" disabled selected>-- Pilih Kelas --</option>
+        <option value="VII.1">VII.1</option>
+        <option value="VII.2">VII.2</option>
+        <option value="VIII.1">VIII.1</option>
+        <option value="VIII.2">VIII.2</option>
+        <option value="IX.1">IX.1</option>
+        <option value="IX.2">IX.2</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="mulaiUjian()">MULAI UJIAN</button>
+  </div>
+
+  <!-- 2. HEADER UJIAN -->
+  <div id="exam-bar">
+    <span id="student-info">-</span>
+    <span id="timer-badge">60:00</span>
+    <span id="violation-badge">0/3</span>
+    <button class="btn btn-danger" onclick="bukaModalKeluar()">Keluar</button>
+  </div>
+
+  <!-- 3. LINK SOAL UJIAN -->
+  <iframe id="exam-frame" src="" allow="fullscreen"></iframe>
+
+  <!-- 4. LAYAR PERINGATAN / TERKUNCI -->
+  <div id="lock-overlay">
+    <h1 id="lock-title">PERINGATAN!</h1>
+    <p id="lock-message">Kamu terdeteksi keluar dari halaman ujian.</p>
+    <div id="unlock-actions">
+      <button class="btn" id="btn-resume" onclick="lanjutkanUjian()">Kembali ke Ujian</button>
+    </div>
+    <div id="admin-unlock" style="display:none;">
+      <input type="password" id="admin-pass" placeholder="Password Pengawas">
+      <br>
+      <button class="btn" onclick="cekPasswordAdmin()">Buka Kunci</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= PENGATURAN (UBAH DI SINI) =================
+    const LINK_UJIAN = "https://docs.google.com/forms/d/e/1FAIpQLScExample/viewform?embedded=true"; // Ganti dengan link soalmu
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/ISI_URL_WEB_APP_MU/exec"; // Ganti dengan URL Deployment Apps Script (/exec)
+    const DURASI_MENIT = 60; // Durasi ujian dalam menit (contoh: 60 = 1 jam, 90 = 1,5 jam)
+    const MAKS_PELANGGARAN = 3;
+    const PASSWORD_PENGAWAS = "12345"; // Ganti password pengawas
+    // =============================================================
+
+    let ujianAktif = false;
+    let jumlahPelanggaran = 0;
+    let sedangTerkunciPermanen = false;
+    let modeKeluar = false;
+    let waktuHabis = false;
+    let namaSiswa = "";
+    let kelasSiswa = "";
+
+    let sisaDetik = DURASI_MENIT * 60;
+    let timerInterval = null;
+
+    const startScreen = document.getElementById("start-screen");
+    const examBar = document.getElementById("exam-bar");
+    const examFrame = document.getElementById("exam-frame");
+    const studentInfo = document.getElementById("student-info");
+    const timerBadge = document.getElementById("timer-badge");
+    const violationBadge = document.getElementById("violation-badge");
+    const lockOverlay = document.getElementById("lock-overlay");
+    const lockTitle = document.getElementById("lock-title");
+    const lockMessage = document.getElementById("lock-message");
+    const unlockActions = document.getElementById("unlock-actions");
+    const adminUnlock = document.getElementById("admin-unlock");
+    const adminPass = document.getElementById("admin-pass");
+
+    function aktifkanFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if (el.msRequestFullscreen) el.msRequestFullscreen();
+    }
+
+    function formatWaktu(totalDetik) {
+      const jam = Math.floor(totalDetik / 3600);
+      const menit = Math.floor((totalDetik % 3600) / 60);
+      const detik = totalDetik % 60;
+
+      const m = String(menit).padStart(2, "0");
+      const d = String(detik).padStart(2, "0");
+
+      if (jam > 0) {
+        return `${String(jam).padStart(2, "0")}:${m}:${d}`;
+      }
+      return `${m}:${d}`;
+    }
+
+    function mulaiTimer() {
+      sisaDetik = DURASI_MENIT * 60;
+      timerBadge.textContent = formatWaktu(sisaDetik);
+      timerBadge.classList.remove("warning");
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!ujianAktif) return;
+
+        sisaDetik--;
+        timerBadge.textContent = formatWaktu(Math.max(0, sisaDetik));
+
+        // Peringatan merah berkedip jika sisa waktu <= 5 menit (300 detik)
+        if (sisaDetik <= 300) {
+          timerBadge.classList.add("warning");
+        }
+
+        if (sisaDetik <= 0) {
+          clearInterval(timerInterval);
+          kunciKarenaWaktuHabis();
+        }
+      }, 1000);
+    }
+
+    function kunciKarenaWaktuHabis() {
+      waktuHabis = true;
+      sedangTerkunciPermanen = true;
+      examFrame.style.display = "none";
+      kirimLogPelanggaran("Waktu ujian habis", jumlahPelanggaran, "WAKTU HABIS");
+
+      lockOverlay.style.display = "flex";
+      lockTitle.textContent = "WAKTU HABIS";
+      lockMessage.textContent = "Durasi ujian telah berakhir. Silakan lapor ke pengawas untuk menutup halaman ujian.";
+      unlockActions.style.display = "none";
+      adminUnlock.style.display = "block";
+    }
+
+    function mulaiUjian() {
+      namaSiswa = document.getElementById("input-nama").value.trim();
+      kelasSiswa = document.getElementById("input-kelas").value;
+
+      if (!namaSiswa || !kelasSiswa) {
+        alert("Harap isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+        return;
+      }
+
+      ujianAktif = true;
+      studentInfo.textContent = `${namaSiswa} (${kelasSiswa})`;
+      aktifkanFullscreen();
+      startScreen.style.display = "none";
+      examBar.style.display = "flex";
+      examFrame.style.display = "block";
+      examFrame.src = LINK_UJIAN;
+      mulaiTimer();
+    }
+
+    function kirimLogPelanggaran(jenis, jumlah, status) {
+      if (!GAS_WEBAPP_URL || GAS_WEBAPP_URL.includes("ISI_URL_WEB_APP_MU")) return;
+
+      fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          nama: namaSiswa,
+          kelas: kelasSiswa,
+          jenis: jenis,
+          jumlah: jumlah,
+          status: status
+        })
+      }).catch(err => console.log("Gagal mengirim log:", err));
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (ujianAktif && document.hidden && !modeKeluar && !waktuHabis) {
+        catatPelanggaran("Pindah tab / keluar dari browser");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (ujianAktif && !document.fullscreenElement && !modeKeluar && !waktuHabis) {
+        catatPelanggaran("Keluar dari mode Fullscreen");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!ujianAktif) return;
+      if (e.ctrlKey && ["c", "v", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+      if (e.key === "F12") e.preventDefault();
+    });
+
+    function catatPelanggaran(pesan) {
+      if (sedangTerkunciPermanen || waktuHabis) return;
+      jumlahPelanggaran++;
+      violationBadge.textContent = `${jumlahPelanggaran}/${MAKS_PELANGGARAN}`;
+
+      const status = jumlahPelanggaran >= MAKS_PELANGGARAN ? "TERKUNCI" : "Peringatan";
+      kirimLogPelanggaran(pesan, jumlahPelanggaran, status);
+
+      lockOverlay.style.display = "flex";
+
+      if (jumlahPelanggaran >= MAKS_PELANGGARAN) {
+        sedangTerkunciPermanen = true;
+        lockTitle.textContent = "UJIAN TERKUNCI";
+        lockMessage.textContent = "Kamu telah melanggar batas maksimal (" + MAKS_PELANGGARAN + "x). Pelanggaran telah tercatat. Lapor ke pengawas untuk membuka kunci.";
+        unlockActions.style.display = "none";
+        adminUnlock.style.display = "block";
+      } else {
+        lockTitle.textContent = `PERINGATAN (${jumlahPelanggaran}/${MAKS_PELANGGARAN})`;
+        lockMessage.textContent = pesan + ". Kejadian ini telah dicatat.";
+        unlockActions.style.display = "block";
+        document.getElementById("btn-resume").textContent = "Kembali ke Ujian";
+        adminUnlock.style.display = "none";
+      }
+    }
+
+    function lanjutkanUjian() {
+      modeKeluar = false;
+      aktifkanFullscreen();
+      lockOverlay.style.display = "none";
+    }
+
+    function bukaModalKeluar() {
+      modeKeluar = true;
+      lockOverlay.style.display = "flex";
+      lockTitle.textContent = "KELUAR UJIAN";
+      lockMessage.textContent = "Masukkan password pengawas untuk keluar dari halaman ujian.";
+      unlockActions.style.display = "block";
+      document.getElementById("btn-resume").textContent = "Batal (Lanjut Ujian)";
+      adminUnlock.style.display = "block";
+    }
+
+    function cekPasswordAdmin() {
+      if (adminPass.value === PASSWORD_PENGAWAS) {
+        adminPass.value = "";
+        if (modeKeluar || waktuHabis) {
+          ujianAktif = false;
+          if (timerInterval) clearInterval(timerInterval);
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          location.reload();
+        } else {
+          sedangTerkunciPermanen = false;
+          jumlahPelanggaran = 0;
+          violationBadge.textContent = `0/${MAKS_PELANGGARAN}`;
+          lockOverlay.style.display = "none";
+          aktifkanFullscreen();
+        }
+      } else {
+        alert("Password pengawas salah!");
+      }
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (ujianAktif) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  </script>
+</body>
+</html>
