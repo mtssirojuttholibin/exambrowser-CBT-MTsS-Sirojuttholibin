@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - Ganti Password Ujian</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h2 { margin-top: 0; margin-bottom: 6px; text-align: center; }
+    p.sub { font-size: 13px; color: #94a3b8; text-align: center; margin-top: 0; margin-bottom: 20px; }
+    .current-box {
+      background: #0f172a;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 18px;
+      border: 1px solid #334155;
+    }
+    .current-box span { display: block; font-size: 12px; color: #94a3b8; }
+    .current-box strong { font-size: 20px; color: #38bdf8; letter-spacing: 1px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; margin-top: 12px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: white;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #10b981;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { background: #059669; }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+    .ok { color: #34d399; }
+    .err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Panel Admin Ujian</h2>
+    <p class="sub">Ganti password pengawas tanpa edit kode index.html</p>
+
+    <div class="current-box">
+      <span>Password Pengawas Saat Ini:</span>
+      <strong id="pass-sekarang">Memuat...</strong>
+    </div>
+
+    <label for="pin-admin">PIN Admin</label>
+    <input type="password" id="pin-admin" placeholder="Masukkan PIN Admin">
+
+    <label for="pass-baru">Password Pengawas Baru</label>
+    <input type="text" id="pass-baru" placeholder="Contoh: MTSS2026">
+
+    <button onclick="simpanPassword()">SIMPAN PASSWORD BARU</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    // ================= PENGATURAN =================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/ISI_URL_WEB_APP_MU/exec"; // Ganti dengan URL /exec kamu
+    // ============================================
+
+    const passSekarangEl = document.getElementById("pass-sekarang");
+    const statusEl = document.getElementById("status");
+
+    function muatPassword() {
+      fetch(GAS_WEBAPP_URL + "?action=getPassword")
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === "ok") {
+            passSekarangEl.textContent = data.password;
+          } else {
+            passSekarangEl.textContent = "Gagal memuat";
+          }
+        })
+        .catch(() => {
+          passSekarangEl.textContent = "Gagal terhubung";
+        });
+    }
+
+    function simpanPassword() {
+      const pin = document.getElementById("pin-admin").value.trim();
+      const passwordBaru = document.getElementById("pass-baru").value.trim();
+
+      if (!pin || !passwordBaru) {
+        statusEl.className = "err";
+        statusEl.textContent = "PIN Admin dan Password Baru wajib diisi!";
+        return;
+      }
+
+      statusEl.className = "";
+      statusEl.textContent = "Menyimpan...";
+
+      fetch(GAS_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "updatePassword",
+          pin: pin,
+          passwordBaru: passwordBaru
+        })
+      }).then(() => {
+        statusEl.className = "ok";
+        statusEl.textContent = "Permintaan terkirim! Memperbarui tampilan...";
+        document.getElementById("pass-baru").value = "";
+        setTimeout(() => {
+          muatPassword();
+          statusEl.textContent = "Password diperbarui (pastikan PIN Admin benar).";
+        }, 1200);
+      }).catch(() => {
+        statusEl.className = "err";
+        statusEl.textContent = "Gagal mengirim perubahan.";
+      });
+    }
+
+    muatPassword();
+  </script>
+</body>
+</html>
