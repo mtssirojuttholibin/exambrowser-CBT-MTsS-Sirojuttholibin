@@ -75,8 +75,12 @@
       cursor: pointer;
     }
     .btn-start { background: var(--accent); color: #052e16; }
-    .btn-danger { background: var(--danger); color: white; }
     .btn-unlock { background: var(--primary); color: white; }
+    .btn-batal {
+      margin-top: 8px;
+      background: #334155;
+      color: #f8fafc;
+    }
     .rules {
       margin-top: 14px;
       padding: 10px 12px;
@@ -113,10 +117,10 @@
     .badge-lock { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
     .btn-exit-mini {
       width: auto;
-      padding: 6px 10px;
+      padding: 6px 12px;
       font-size: 0.78rem;
-      background: #334155;
-      color: #f8fafc;
+      background: #ef4444;
+      color: #ffffff;
       border-radius: 8px;
     }
 
@@ -214,13 +218,14 @@
     </div>
   </div>
 
-  <!-- OVERLAY KUNCI PERMANEN (PELANGGARAN 3/3) -->
+  <!-- OVERLAY KUNCI & KELUAR -->
   <div id="overlayLock" class="overlay">
     <div class="overlay-box">
-      <h2>🔒 UJIAN DIKUNCI</h2>
+      <h2 id="lockTitle">🔒 UJIAN DIKUNCI</h2>
       <p id="lockText">Anda telah melakukan 3 kali pelanggaran. Panggil pengawas untuk membuka kunci.</p>
       <input type="password" id="passUnlock" placeholder="Password Pengawas" />
-      <button class="btn-unlock" onclick="cekPasswordUnlock()">BUKA KUNCI</button>
+      <button class="btn-unlock" onclick="cekPasswordUnlock()">BUKA KUNCI / KELUAR</button>
+      <button class="btn-batal" id="btnBatalKeluar" onclick="batalKeluar()" style="display:none;">BATAL</button>
       <div class="msg-error" id="errUnlock"></div>
     </div>
   </div>
@@ -237,19 +242,30 @@
     let kelasSiswa = "";
     let ujianAktif = false;
     let terkunci = false;
+    let modeKeluar = false;
     let jumlahPelanggaran = 0;
     let waktuTerakhir = 0;
     let sisaDetik = DURASI_MENIT * 60;
     let timerInterval = null;
-    let passwordPengawas = "12345";
+    let passwordPengawas = "12345"; // Cadangan sebelum sinkronisasi pertama selesai
 
-    async function sinkronPassword() {
-      try {
-        const res = await fetch(`${GAS_WEBAPP_URL}?action=getPassword&t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.password) passwordPengawas = String(data.password).trim();
-      } catch (e) {}
+    // Sinkronisasi password di latar belakang (tanpa menghambat klik tombol)
+    function sinkronPassword() {
+      fetch(`${GAS_WEBAPP_URL}?action=getPassword&t=${Date.now()}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.password) {
+            passwordPengawas = String(data.password).trim();
+          }
+        })
+        .catch(() => {});
     }
+
+    // Ambil password saat halaman pertama kali dibuka & segarkan tiap 30 detik
+    sinkronPassword();
+    setInterval(() => {
+      if (ujianAktif) sinkronPassword();
+    }, 30000);
 
     function aktifkanFullscreen() {
       const el = document.documentElement;
@@ -355,10 +371,8 @@
         terkunci = true;
       }
 
-      // Bunyikan suara di HP siswa
       bunyikanSuaraPeringatan(jumlahPelanggaran);
 
-      // Kirim live ke Google Apps Script -> admin.html
       fetch(GAS_WEBAPP_URL, {
         method: "POST",
         body: JSON.stringify({
@@ -373,9 +387,14 @@
       const labelKe = jumlahPelanggaran === 1 ? "PERTAMA" : (jumlahPelanggaran === 2 ? "KEDUA" : "KETIGA");
 
       if (terkunci) {
+        modeKeluar = false;
         document.getElementById("overlayWarn").classList.remove("show");
+        document.getElementById("lockTitle").textContent = "🔒 UJIAN DIKUNCI";
         document.getElementById("lockText").textContent =
           `Anda telah melakukan pelanggaran ${labelKe} (${jenis}). Ujian dikunci otomatis. Panggil pengawas untuk membuka kunci.`;
+        document.getElementById("btnBatalKeluar").style.display = "none";
+        document.getElementById("passUnlock").value = "";
+        document.getElementById("errUnlock").textContent = "";
         document.getElementById("overlayLock").classList.add("show");
       } else {
         document.getElementById("warnTitle").textContent = `⚠️ PELANGGARAN ${labelKe} (${jumlahPelanggaran}/3)`;
@@ -391,32 +410,70 @@
     }
 
     function mintaKeluar() {
+      modeKeluar = true;
       document.getElementById("errUnlock").textContent = "";
       document.getElementById("passUnlock").value = "";
+      document.getElementById("lockTitle").textContent = "🚪 KELUAR DARI UJIAN";
       document.getElementById("lockText").textContent =
-        "Masukkan password pengawas untuk keluar atau membuka kunci.";
+        "Masukkan password pengawas untuk keluar dari aplikasi.";
+      document.getElementById("btnBatalKeluar").style.display = "block";
       document.getElementById("overlayLock").classList.add("show");
       sinkronPassword();
     }
 
-    async function cekPasswordUnlock() {
+    function batalKeluar() {
+      modeKeluar = false;
+      document.getElementById("overlayLock").classList.remove("show");
+      aktifkanFullscreen();
+    }
+
+    // Pengecekan password INSTAN (tanpa await)
+    function cekPasswordUnlock() {
       const input = document.getElementById("passUnlock").value.trim();
       const err = document.getElementById("errUnlock");
-      await sinkronPassword();
+
+      if (!input) {
+        err.textContent = "Password wajib diisi!";
+        return;
+      }
 
       if (input === passwordPengawas) {
         err.textContent = "";
         document.getElementById("overlayLock").classList.remove("show");
+
         if (terkunci) {
           terkunci = false;
           jumlahPelanggaran = 0;
           const badge = document.getElementById("dispPelanggaran");
           badge.textContent = `Pelanggaran: 0/${MAX_PELANGGARAN}`;
           badge.className = "badge badge-warn";
+          modeKeluar = false;
+          aktifkanFullscreen();
+        } else if (modeKeluar) {
+          modeKeluar = false;
+          ujianAktif = false;
+          clearInterval(timerInterval);
+
+          // Jika dibuka lewat APK Android, langsung tutup aplikasi & buka kunci Home
+          if (window.AndroidApp && typeof window.AndroidApp.keluarAplikasi === "function") {
+            window.AndroidApp.keluarAplikasi();
+          } else {
+            // Jika dibuka lewat browser biasa, kembali ke halaman login
+            document.getElementById("examFrame").src = "about:blank";
+            document.getElementById("screenExam").classList.remove("active");
+            document.getElementById("screenLogin").classList.add("active");
+            document.getElementById("namaSiswa").value = "";
+            document.getElementById("kelasSiswa").value = "";
+            if (document.fullscreenElement) {
+              document.exitFullscreen().catch(() => {});
+            }
+          }
+        } else {
+          aktifkanFullscreen();
         }
-        aktifkanFullscreen();
       } else {
         err.textContent = "Password pengawas salah!";
+        sinkronPassword();
       }
     }
 
