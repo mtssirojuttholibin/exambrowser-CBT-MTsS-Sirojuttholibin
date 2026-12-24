@@ -1,159 +1,380 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Admin - Ganti Password Ujian</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Monitor Live - CBT MTsS Sirojuttholibin</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --primary: #3b82f6;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      padding: 20px;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
-    .card {
-      width: 100%;
-      max-width: 380px;
-      background: #1e293b;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    .header h1 { margin: 0; font-size: 1.25rem; }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
-    h2 { margin-top: 0; margin-bottom: 6px; text-align: center; }
-    p.sub { font-size: 13px; color: #94a3b8; text-align: center; margin-top: 0; margin-bottom: 20px; }
-    .current-box {
-      background: #0f172a;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-      margin-bottom: 18px;
-      border: 1px solid #334155;
-    }
-    .current-box span { display: block; font-size: 12px; color: #94a3b8; }
-    .current-box strong { font-size: 20px; color: #38bdf8; letter-spacing: 1px; }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; margin-top: 12px; }
-    input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: white;
-      font-size: 15px;
-    }
-    button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 13px;
-      border: none;
-      border-radius: 8px;
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
       background: #10b981;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
+      animation: pulse 1.2s infinite;
     }
-    button:active { background: #059669; }
-    #status {
-      margin-top: 14px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 18px;
-      line-height: 1.4;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
-    .ok { color: #34d399; }
-    .err { color: #f87171; }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+    .stat-value { font-size: 1.6rem; font-weight: 700; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel h2 { margin: 0 0 12px 0; font-size: 1.05rem; }
+    .row-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input, select, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    button { cursor: pointer; font-weight: 600; border: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--accent); color: #06281c; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-warning { background: var(--warning); color: #1f1600; }
+    .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    th { color: var(--muted); font-weight: 600; background: rgba(15, 23, 42, 0.6); }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-lock { background: rgba(239, 68, 68, 0.25); color: #f87171; }
+    .new-row { animation: flash 1.8s ease-out; }
+    @keyframes flash {
+      0% { background: rgba(239, 68, 68, 0.35); }
+      100% { background: transparent; }
+    }
+    .empty { text-align: center; color: var(--muted); padding: 28px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Panel Admin Ujian</h2>
-    <p class="sub">Ganti password pengawas tanpa edit kode index.html</p>
-
-    <div class="current-box">
-      <span>Password Pengawas Saat Ini:</span>
-      <strong id="pass-sekarang">Memuat...</strong>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>🛡️ Admin Monitor Live Ujian</h1>
+        <div style="color: var(--muted); font-size: 0.85rem; margin-top: 4px;">
+          MTsS Sirojuttholibin • Auto-refresh setiap 5 detik
+        </div>
+      </div>
+      <div class="row-controls">
+        <span class="live-badge"><span class="dot"></span> LIVE</span>
+        <button id="btnSound" class="btn-warning" onclick="toggleSound()">🔇 Aktifkan Suara Alarm</button>
+      </div>
     </div>
 
-    <label for="pin-admin">PIN Admin</label>
-    <input type="password" id="pin-admin" placeholder="Masukkan PIN Admin (bawaan: admin2026)">
+    <div class="grid-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Pelanggaran Tercatat</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Siswa Terkunci (3/3)</div>
+        <div class="stat-value" id="statLocked" style="color: #f87171;">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Password Pengawas Aktif</div>
+        <div class="stat-value" id="statPass" style="color: #34d399;">-</div>
+      </div>
+    </div>
 
-    <label for="pass-baru">Password Pengawas Baru</label>
-    <input type="text" id="pass-baru" placeholder="Contoh: MTSS2026">
+    <div class="panel">
+      <h2>🔑 Kelola Password Pengawas</h2>
+      <div class="row-controls">
+        <input type="password" id="pinAdmin" placeholder="Masukkan PIN Admin" style="width: 190px;" />
+        <input type="text" id="passBaru" placeholder="Password Pengawas Baru" style="width: 220px;" />
+        <button class="btn-success" onclick="simpanPassword()">Simpan Password Baru</button>
+        <button class="btn-danger" onclick="hapusSemuaLog()">Hapus Semua Log</button>
+      </div>
+      <div class="msg" id="pesanAdmin"></div>
+    </div>
 
-    <button onclick="simpanPassword()">SIMPAN PASSWORD BARU</button>
-    <div id="status"></div>
+    <div class="panel">
+      <div class="row-controls" style="justify-content: space-between;">
+        <h2 style="margin: 0;">📡 Daftar Pelanggaran Live</h2>
+        <div class="row-controls">
+          <input type="text" id="cariNama" placeholder="Cari nama siswa..." oninput="renderTabel()" />
+          <select id="filterKelas" onchange="renderTabel()">
+            <option value="">Semua Kelas</option>
+            <option value="VII.1">VII.1</option>
+            <option value="VII.2">VII.2</option>
+            <option value="VIII.1">VIII.1</option>
+            <option value="VIII.2">VIII.2</option>
+            <option value="IX.1">IX.1</option>
+            <option value="IX.2">IX.2</option>
+          </select>
+          <button class="btn-primary" onclick="ambilLog()">🔄 Segarkan</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu (WIB)</th>
+              <th>Nama Siswa</th>
+              <th>Kelas</th>
+              <th>Jenis Pelanggaran</th>
+              <th>Ke-</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tabelLog">
+            <tr><td colspan="6" class="empty">Memuat data live...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <script>
-    // ================= PENGATURAN =================
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyVXTJxY_vqGlTO5LvbCLB-QyEd4tbvIZu0MSgnkkXQqErNj9vNGapt6YLAjeao7Oi8/exec"; // Ganti dengan URL /exec kamu
-    // ============================================
+    // ================= PENGATURAN (UBAH DI SINI) =================
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbya3v51YvKJ2bNLegvRoXJUD9RcY30RQWFxCZWOBqFX3IKgpzc_sW07LB-q-1K6Wfgv/exec";
+    // =============================================================
 
-    const passSekarangEl = document.getElementById("pass-sekarang");
-    const statusEl = document.getElementById("status");
+    let semuaLog = [];
+    let totalSebelumnya = null;
+    let soundAktif = false;
 
-    async function muatPassword() {
+    function playAlarm() {
+      if (!soundAktif) return;
       try {
-        const res = await fetch(GAS_WEBAPP_URL + "?action=getPassword&t=" + Date.now());
-        const data = await res.json();
-        if (data.status === "ok") {
-          passSekarangEl.textContent = data.password;
-        } else {
-          passSekarangEl.textContent = "Gagal memuat";
-        }
-      } catch (err) {
-        passSekarangEl.textContent = "Gagal terhubung";
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundAktif = !soundAktif;
+      const btn = document.getElementById("btnSound");
+      if (soundAktif) {
+        btn.textContent = "🔊 Suara Alarm: AKTIF";
+        btn.className = "btn-success";
+        playAlarm();
+      } else {
+        btn.textContent = "🔇 Aktifkan Suara Alarm";
+        btn.className = "btn-warning";
       }
     }
 
-    async function simpanPassword() {
-      const pin = document.getElementById("pin-admin").value.trim();
-      const passwordBaru = document.getElementById("pass-baru").value.trim();
+    async function ambilLog() {
+      try {
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=getLogs&t=${Date.now()}`);
+        const data = await res.json();
+        if (data.status !== "ok") return;
 
-      if (!pin || !passwordBaru) {
-        statusEl.className = "err";
-        statusEl.textContent = "PIN Admin dan Password Baru wajib diisi!";
+        document.getElementById("statTotal").textContent = data.total;
+        document.getElementById("statPass").textContent = data.password || "-";
+
+        const adaBaru = totalSebelumnya !== null && data.total > totalSebelumnya;
+        totalSebelumnya = data.total;
+        semuaLog = data.logs || [];
+
+        const terkunci = semuaLog.filter(x =>
+          String(x.status).toUpperCase().includes("KUNCI") || x.jumlah >= 3
+        ).length;
+        document.getElementById("statLocked").textContent = terkunci;
+
+        renderTabel(adaBaru);
+        if (adaBaru) playAlarm();
+      } catch (err) {}
+    }
+
+    function renderTabel(highlightTerbaru = false) {
+      const tbody = document.getElementById("tabelLog");
+      const q = document.getElementById("cariNama").value.trim().toLowerCase();
+      const kls = document.getElementById("filterKelas").value;
+
+      const filtered = semuaLog.filter(item => {
+        const cocokNama = !q || item.nama.toLowerCase().includes(q);
+        const cocokKelas = !kls || item.kelas === kls;
+        return cocokNama && cocokKelas;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada pelanggaran tercatat.</td></tr>';
         return;
       }
 
-      statusEl.className = "";
-      statusEl.textContent = "Menyimpan...";
+      tbody.innerHTML = filtered.map((item, idx) => {
+        const isLocked = String(item.status).toUpperCase().includes("KUNCI") || item.jumlah >= 3;
+        const badgeClass = isLocked ? "badge badge-lock" : "badge badge-warn";
+        const rowClass = (highlightTerbaru && idx === 0) ? "new-row" : "";
+        return `
+          <tr class="${rowClass}">
+            <td>${escapeHtml(item.waktu)}</td>
+            <td><strong>${escapeHtml(item.nama)}</strong></td>
+            <td>${escapeHtml(item.kelas)}</td>
+            <td>${escapeHtml(item.jenis)}</td>
+            <td>${item.jumlah}/3</td>
+            <td><span class="${badgeClass}">${escapeHtml(item.status)}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function simpanPassword() {
+      const pin = document.getElementById("pinAdmin").value.trim();
+      const passwordBaru = document.getElementById("passBaru").value.trim();
+      const msg = document.getElementById("pesanAdmin");
+
+      if (!pin || !passwordBaru) {
+        msg.style.color = "#fbbf24";
+        msg.textContent = "PIN Admin dan Password Baru wajib diisi!";
+        return;
+      }
+
+      msg.style.color = "#94a3b8";
+      msg.textContent = "Menyimpan password...";
 
       try {
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "updatePassword",
-            pin: pin,
-            passwordBaru: passwordBaru
-          })
+          body: JSON.stringify({ action: "updatePassword", pin, passwordBaru })
         });
         const data = await res.json();
-
         if (data.result === "success") {
-          statusEl.className = "ok";
-          statusEl.textContent = "✅ " + data.message;
-          document.getElementById("pass-baru").value = "";
-          muatPassword();
+          msg.style.color = "#34d399";
+          msg.textContent = "✅ " + data.message;
+          document.getElementById("passBaru").value = "";
+          ambilLog();
         } else {
-          statusEl.className = "err";
-          statusEl.textContent = "❌ " + (data.message || "Gagal menyimpan password.");
+          msg.style.color = "#f87171";
+          msg.textContent = "❌ " + (data.message || "Gagal menyimpan.");
         }
-      } catch (err) {
-        statusEl.className = "err";
-        statusEl.textContent = "❌ Gagal terhubung ke Apps Script. Pastikan URL /exec benar & sudah Deploy Versi Baru (Siapa saja).";
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.textContent = "❌ Gagal terhubung ke Apps Script.";
       }
     }
 
-    muatPassword();
+    async function hapusSemuaLog() {
+      const pin = document.getElementById("pinAdmin").value.trim();
+      const msg = document.getElementById("pesanAdmin");
+
+      if (!pin) {
+        msg.style.color = "#fbbf24";
+        msg.textContent = "Masukkan PIN Admin dulu sebelum menghapus log!";
+        return;
+      }
+      if (!confirm("Yakin ingin menghapus SEMUA riwayat pelanggaran?")) return;
+
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "clearLogs", pin })
+        });
+        const data = await res.json();
+        if (data.result === "success") {
+          msg.style.color = "#34d399";
+          msg.textContent = "✅ " + data.message;
+          totalSebelumnya = 0;
+          ambilLog();
+        } else {
+          msg.style.color = "#f87171";
+          msg.textContent = "❌ " + (data.message || "PIN Admin salah!");
+        }
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.textContent = "❌ Gagal terhubung ke Apps Script.";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    ambilLog();
+    setInterval(ambilLog, 5000);
   </script>
 </body>
 </html>
