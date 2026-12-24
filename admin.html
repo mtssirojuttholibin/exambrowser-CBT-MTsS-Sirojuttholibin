@@ -6,139 +6,156 @@
   <title>Admin Monitor Live - CBT MTsS Sirojuttholibin</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --primary: #3b82f6;
+      --kemenag-dark: #064e3b;
+      --kemenag-main: #047857;
+      --kemenag-light: #10b981;
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --border: #d1fae5;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #dc2626;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       padding: 16px;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.12), transparent 36%),
+        linear-gradient(135deg, #ecfdf5 0%, #f8fafc 60%, #fefce8 100%);
       color: var(--text);
       min-height: 100vh;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
     .header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--kemenag-dark) 0%, var(--kemenag-main) 100%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--gold-light);
+      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.18);
     }
-    .header h1 { margin: 0; font-size: 1.25rem; }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .emblem {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: rgba(255,255,255,0.14);
+      border: 2px solid rgba(251,191,36,0.75);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .instansi {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fef08a;
+      font-weight: 700;
+    }
+    .header h1 { margin: 2px 0 0; font-size: 1.25rem; }
+    .header-sub { color: #d1fae5; font-size: 0.82rem; margin-top: 2px; }
     .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      padding: 6px 12px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fef08a;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-    .dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: pulse 1.2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+
     .grid-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-left: 5px solid var(--kemenag-main);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
     }
-    .stat-label { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
-    .stat-value { font-size: 1.6rem; font-weight: 700; }
+    .stat-card.gold { border-left-color: var(--gold); }
+    .stat-card.danger { border-left-color: var(--danger); }
+    .stat-label { color: var(--muted); font-size: 0.83rem; font-weight: 600; margin-bottom: 6px; }
+    .stat-value { font-size: 1.7rem; font-weight: 800; color: var(--kemenag-dark); }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
     }
-    .panel h2 { margin: 0 0 12px 0; font-size: 1.05rem; }
-    .row-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--kemenag-dark); }
+    .row-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input, select, button {
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
       color: var(--text);
-      font-size: 0.92rem;
-    }
-    button { cursor: pointer; font-weight: 600; border: none; }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-success { background: var(--accent); color: #06281c; }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-warning { background: var(--warning); color: #1f1600; }
-    .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 650px; }
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
     }
-    th { color: var(--muted); font-weight: 600; background: rgba(15, 23, 42, 0.6); }
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--kemenag-main);
+      background: #ffffff;
+    }
+    button { cursor: pointer; font-weight: 700; border: none; transition: 0.2s; }
+    button:hover { filter: brightness(1.06); }
+    .btn-primary { background: var(--kemenag-main); color: #ffffff; }
+    .btn-success { background: linear-gradient(135deg, var(--kemenag-main), var(--kemenag-dark)); color: #ffffff; }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-warning { background: var(--gold-light); color: #451a03; }
+    .msg { margin-top: 10px; font-size: 0.88rem; font-weight: 600; min-height: 20px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    th {
+      background: #ecfdf5;
+      color: var(--kemenag-dark);
       font-weight: 700;
-      display: inline-block;
+      border-bottom: 2px solid #a7f3d0;
     }
-    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .badge-lock { background: rgba(239, 68, 68, 0.25); color: #f87171; }
+    tbody tr:hover { background: #f8fafc; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-lock { background: #fee2e2; color: #991b1b; }
     .new-row { animation: flash 1.8s ease-out; }
-    @keyframes flash {
-      0% { background: rgba(239, 68, 68, 0.35); }
-      100% { background: transparent; }
-    }
+    @keyframes flash { 0% { background: #fee2e2; } 100% { background: transparent; } }
     .empty { text-align: center; color: var(--muted); padding: 28px; }
+    .footer { text-align: center; font-size: 0.78rem; color: #64748b; padding: 8px 0 18px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div>
-        <h1>🛡️ Admin Monitor Live Ujian</h1>
-        <div style="color: var(--muted); font-size: 0.85rem; margin-top: 4px;">
-          MTsS Sirojuttholibin • Auto-refresh setiap 5 detik
+      <div class="header-left">
+        <div class="emblem">🕌</div>
+        <div>
+          <div class="instansi">Kementerian Agama Kab. Kuantan Singingi</div>
+          <h1>Admin Monitor Live Ujian</h1>
+          <div class="header-sub">MTsS Sirojuttholibin • Pembaruan otomatis setiap 5 detik</div>
         </div>
       </div>
       <div class="row-controls">
         <span class="live-badge"><span class="dot"></span> LIVE</span>
-        <button id="btnSound" class="btn-warning" onclick="toggleSound()">🔇 Aktifkan Suara Alarm</button>
+        <button id="btnSound" class="btn-warning" onclick="toggleSound()">🔇 Aktifkan Alarm</button>
       </div>
     </div>
 
@@ -147,13 +164,13 @@
         <div class="stat-label">Total Pelanggaran Tercatat</div>
         <div class="stat-value" id="statTotal">0</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card danger">
         <div class="stat-label">Siswa Terkunci (3/3)</div>
-        <div class="stat-value" id="statLocked" style="color: #f87171;">0</div>
+        <div class="stat-value" id="statLocked" style="color: #dc2626;">0</div>
       </div>
-      <div class="stat-card">
+      <div class="stat-card gold">
         <div class="stat-label">Password Pengawas Aktif</div>
-        <div class="stat-value" id="statPass" style="color: #34d399;">-</div>
+        <div class="stat-value" id="statPass" style="color: #b45309;">-</div>
       </div>
     </div>
 
@@ -204,12 +221,12 @@
         </table>
       </div>
     </div>
+
+    <div class="footer">© 2026 MTsS Sirojuttholibin • YPIS Sirojuttholibin</div>
   </div>
 
   <script>
-    // ================= PENGATURAN (UBAH DI SINI) =================
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbya3v51YvKJ2bNLegvRoXJUD9RcY30RQWFxCZWOBqFX3IKgpzc_sW07LB-q-1K6Wfgv/exec";
-    // =============================================================
 
     let semuaLog = [];
     let totalSebelumnya = null;
@@ -235,11 +252,11 @@
       soundAktif = !soundAktif;
       const btn = document.getElementById("btnSound");
       if (soundAktif) {
-        btn.textContent = "🔊 Suara Alarm: AKTIF";
-        btn.className = "btn-success";
+        btn.textContent = "🔊 Alarm: AKTIF";
+        btn.className = "btn-primary";
         playAlarm();
       } else {
-        btn.textContent = "🔇 Aktifkan Suara Alarm";
+        btn.textContent = "🔇 Aktifkan Alarm";
         btn.className = "btn-warning";
       }
     }
@@ -306,12 +323,12 @@
       const msg = document.getElementById("pesanAdmin");
 
       if (!pin || !passwordBaru) {
-        msg.style.color = "#fbbf24";
+        msg.style.color = "#b45309";
         msg.textContent = "PIN Admin dan Password Baru wajib diisi!";
         return;
       }
 
-      msg.style.color = "#94a3b8";
+      msg.style.color = "#475569";
       msg.textContent = "Menyimpan password...";
 
       try {
@@ -321,16 +338,16 @@
         });
         const data = await res.json();
         if (data.result === "success") {
-          msg.style.color = "#34d399";
+          msg.style.color = "#047857";
           msg.textContent = "✅ " + data.message;
           document.getElementById("passBaru").value = "";
           ambilLog();
         } else {
-          msg.style.color = "#f87171";
+          msg.style.color = "#dc2626";
           msg.textContent = "❌ " + (data.message || "Gagal menyimpan.");
         }
       } catch (e) {
-        msg.style.color = "#f87171";
+        msg.style.color = "#dc2626";
         msg.textContent = "❌ Gagal terhubung ke Apps Script.";
       }
     }
@@ -340,7 +357,7 @@
       const msg = document.getElementById("pesanAdmin");
 
       if (!pin) {
-        msg.style.color = "#fbbf24";
+        msg.style.color = "#b45309";
         msg.textContent = "Masukkan PIN Admin dulu sebelum menghapus log!";
         return;
       }
@@ -353,16 +370,16 @@
         });
         const data = await res.json();
         if (data.result === "success") {
-          msg.style.color = "#34d399";
+          msg.style.color = "#047857";
           msg.textContent = "✅ " + data.message;
           totalSebelumnya = 0;
           ambilLog();
         } else {
-          msg.style.color = "#f87171";
+          msg.style.color = "#dc2626";
           msg.textContent = "❌ " + (data.message || "PIN Admin salah!");
         }
       } catch (e) {
-        msg.style.color = "#f87171";
+        msg.style.color = "#dc2626";
         msg.textContent = "❌ Gagal terhubung ke Apps Script.";
       }
     }
