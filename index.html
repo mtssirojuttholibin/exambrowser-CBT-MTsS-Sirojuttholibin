@@ -8,17 +8,12 @@
     :root {
       --kemenag-dark: #064e3b;
       --kemenag-main: #047857;
-      --kemenag-light: #10b981;
-      --kemenag-soft: #ecfdf5;
       --gold: #d97706;
       --gold-light: #fbbf24;
-      --bg: #f0fdf4;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: #d1fae5;
       --danger: #dc2626;
-      --danger-soft: #fef2f2;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
@@ -27,206 +22,82 @@
         radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.14), transparent 38%),
         radial-gradient(circle at 90% 90%, rgba(217, 119, 6, 0.12), transparent 38%),
         linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fefce8 100%);
-      color: var(--text);
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
+      color: var(--text); height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column; user-select: none;
     }
     .screen { display: none; width: 100%; height: 100%; flex-direction: column; }
     .screen.active { display: flex; }
 
-    /* ========== LAYAR LOGIN ========== */
-    .login-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
-    }
+    .login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
     .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 24px 48px rgba(6, 78, 59, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      width: 100%; max-width: 440px; background: var(--card); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 24px 48px rgba(6, 78, 59, 0.14); border: 1px solid rgba(16, 185, 129, 0.25);
     }
     .card-header {
       background: linear-gradient(135deg, var(--kemenag-dark) 0%, var(--kemenag-main) 100%);
-      color: #ffffff;
-      padding: 24px 20px 20px;
-      text-align: center;
-      position: relative;
+      color: #ffffff; padding: 24px 20px 20px; text-align: center;
       border-bottom: 4px solid var(--gold-light);
     }
     .emblem-badge {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 10px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 2px solid rgba(251, 191, 36, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.9rem;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      width: 68px; height: 68px; margin: 0 auto 10px; border-radius: 16px;
+      background: rgba(255,255,255,0.16); border: 2px solid rgba(251,191,36,0.75);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; overflow: hidden; box-shadow: 0 8px 18px rgba(0,0,0,0.18);
     }
-    .instansi {
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fef08a;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .emblem-badge img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background: rgba(255,255,255,0.95); }
+    .instansi { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fef08a; font-weight: 700; margin-bottom: 4px; }
     .card-header h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
     .card-header p { margin: 4px 0 0; font-size: 0.82rem; color: #d1fae5; }
 
     .card-body { padding: 22px 22px 20px; }
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--kemenag-dark);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--kemenag-dark); margin-bottom: 6px; }
     input, select {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 0.95rem;
-      transition: 0.2s;
+      width: 100%; padding: 12px 14px; margin-bottom: 14px; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: var(--text); font-size: 0.95rem;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--kemenag-main);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-    }
-    button {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
-      letter-spacing: 0.02em;
-    }
-    button:active { transform: scale(0.98); }
-    .btn-start {
-      background: linear-gradient(135deg, var(--kemenag-main), var(--kemenag-dark));
-      color: #ffffff;
-      box-shadow: 0 10px 20px rgba(4, 120, 87, 0.28);
-    }
-    .btn-unlock {
-      background: linear-gradient(135deg, var(--kemenag-main), var(--kemenag-dark));
-      color: #ffffff;
-    }
-    .btn-batal {
-      margin-top: 8px;
-      background: #e2e8f0;
-      color: #334155;
-    }
+    input:focus, select:focus { outline: none; border-color: var(--kemenag-main); background: #fff; box-shadow: 0 0 0 3px rgba(16,185,129,0.18); }
+    button { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+    .btn-start, .btn-unlock { background: linear-gradient(135deg, var(--kemenag-main), var(--kemenag-dark)); color: #ffffff; }
+    .btn-batal { margin-top: 8px; background: #e2e8f0; color: #334155; }
     .rules {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      font-size: 0.79rem;
-      color: #78350f;
-      line-height: 1.5;
+      margin-top: 16px; padding: 12px 14px; background: #fffbeb;
+      border: 1px solid #fde68a; border-left: 4px solid var(--gold);
+      border-radius: 10px; font-size: 0.79rem; color: #78350f; line-height: 1.5;
     }
-    .card-footer {
-      text-align: center;
-      padding: 10px 16px 14px;
-      font-size: 0.73rem;
-      color: #64748b;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-    }
+    .card-footer { text-align: center; padding: 10px 16px 14px; font-size: 0.73rem; color: #64748b; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 
-    /* ========== HEADER UJIAN ========== */
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center; padding: 10px 16px;
       background: linear-gradient(135deg, var(--kemenag-dark) 0%, var(--kemenag-main) 100%);
-      color: #ffffff;
-      border-bottom: 3px solid var(--gold-light);
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+      color: #ffffff; border-bottom: 3px solid var(--gold-light); gap: 10px; flex-wrap: wrap;
     }
     .brand-mini { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(251,191,36,0.7);
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(251,191,36,0.7);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.1rem; overflow: hidden; flex-shrink: 0;
     }
-    .info-siswa { line-height: 1.2; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: contain; padding: 2px; background: rgba(255,255,255,0.95); }
     .info-siswa strong { display: block; font-size: 0.88rem; }
     .info-siswa span { font-size: 0.74rem; color: #d1fae5; }
     .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
+    .badge { padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
     .badge-timer { background: rgba(255,255,255,0.18); color: #fef08a; border: 1px solid rgba(254,240,138,0.4); }
     .badge-warn { background: #fef3c7; color: #92400e; }
     .badge-lock { background: #fee2e2; color: #991b1b; }
-    .btn-exit-mini {
-      width: auto;
-      padding: 6px 13px;
-      font-size: 0.76rem;
-      background: #dc2626;
-      color: #ffffff;
-      border-radius: 999px;
-      font-weight: 700;
-    }
+    .btn-exit-mini { width: auto; padding: 6px 13px; font-size: 0.76rem; background: #dc2626; color: #fff; border-radius: 999px; }
 
-    /* Frame Soal */
     iframe { flex: 1; width: 100%; border: none; background: #ffffff; }
 
-    /* ========== OVERLAY PERINGATAN & KUNCI ========== */
     .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 78, 59, 0.88);
-      backdrop-filter: blur(5px);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: none; position: fixed; inset: 0; background: rgba(6, 78, 59, 0.88);
+      backdrop-filter: blur(5px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;
     }
     .overlay.show { display: flex; }
     .overlay-box {
-      width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      border-top: 6px solid var(--danger);
-      border-radius: 18px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      width: 100%; max-width: 390px; background: #ffffff; border-top: 6px solid var(--danger);
+      border-radius: 18px; padding: 24px; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.35);
     }
     .overlay-box.warn-box { border-top-color: var(--gold); }
     .overlay-box h2 { margin: 0 0 8px; color: var(--danger); font-size: 1.2rem; }
@@ -237,12 +108,11 @@
 </head>
 <body>
 
-  <!-- LAYAR 1: LOGIN SISWA -->
   <div id="screenLogin" class="screen active">
     <div class="login-wrap">
       <div class="card">
         <div class="card-header">
-          <div class="emblem-badge">🕌</div>
+          <div class="emblem-badge" id="loginLogo">🕌</div>
           <div class="instansi">Kementerian Agama Kab. Kuantan Singingi</div>
           <h1>CBT MTsS Sirojuttholibin</h1>
           <p>Sistem Ujian Digital Aman & Terintegrasi</p>
@@ -254,12 +124,9 @@
           <label for="kelasSiswa">Kelas</label>
           <select id="kelasSiswa">
             <option value="">-- Pilih Kelas --</option>
-            <option value="VII.1">VII.1</option>
-            <option value="VII.2">VII.2</option>
-            <option value="VIII.1">VIII.1</option>
-            <option value="VIII.2">VIII.2</option>
-            <option value="IX.1">IX.1</option>
-            <option value="IX.2">IX.2</option>
+            <option value="VII.1">VII.1</option><option value="VII.2">VII.2</option>
+            <option value="VIII.1">VIII.1</option><option value="VIII.2">VIII.2</option>
+            <option value="IX.1">IX.1</option><option value="IX.2">IX.2</option>
           </select>
 
           <button class="btn-start" onclick="mulaiUjian()">MULAI UJIAN</button>
@@ -271,18 +138,15 @@
             3. Seluruh aktivitas tercatat langsung pada monitor pengawas.
           </div>
         </div>
-        <div class="card-footer">
-          © 2026 MTsS Sirojuttholibin • YPIS Sirojuttholibin
-        </div>
+        <div class="card-footer">© 2026 MTsS Sirojuttholibin • YPIS Sirojuttholibin</div>
       </div>
     </div>
   </div>
 
-  <!-- LAYAR 2: HALAMAN UJIAN -->
   <div id="screenExam" class="screen">
     <div class="topbar">
       <div class="brand-mini">
-        <div class="brand-icon">🕌</div>
+        <div class="brand-icon" id="topbarLogo">🕌</div>
         <div class="info-siswa">
           <strong id="dispNama">-</strong>
           <span id="dispKelas">MTsS Sirojuttholibin</span>
@@ -297,7 +161,6 @@
     <iframe id="examFrame" src="about:blank" allowfullscreen></iframe>
   </div>
 
-  <!-- OVERLAY PERINGATAN (PELANGGARAN 1 & 2) -->
   <div id="overlayWarn" class="overlay">
     <div class="overlay-box warn-box">
       <h2 id="warnTitle">⚠️ Peringatan Pelanggaran!</h2>
@@ -306,7 +169,6 @@
     </div>
   </div>
 
-  <!-- OVERLAY KUNCI & KELUAR -->
   <div id="overlayLock" class="overlay">
     <div class="overlay-box">
       <h2 id="lockTitle">🔒 UJIAN DIKUNCI</h2>
@@ -320,32 +182,44 @@
 
   <script>
     // ================= PENGATURAN (UBAH DI SINI) =================
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwMHoK7MMgNASFH5hu9waqdHhQNkXPyxlrItn-NmikjsOuxQ4vC_21DLTwefnFKCDNp/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxPmild1QwHh1qbmk0X9K38obwM8lGc5yWQxWmVdIa0exID8oHcoo2t-Gsx7xd3t5NX/exec";
     const LINK_SOAL_UJIAN = "https://mtssirojuttholibin.sch.id/peserta-didik";
+    const DEFAULT_LOGO_URL = "https://i.ibb.co.com/PvPC4Tz9/20220525012852.png"; // Opsional: isi link gambar logo langsung di sini (https://...)
     const DURASI_MENIT = 90;
     const MAX_PELANGGARAN = 3;
     // =============================================================
 
-    let namaSiswa = "";
-    let kelasSiswa = "";
-    let ujianAktif = false;
-    let terkunci = false;
-    let modeKeluar = false;
-    let jumlahPelanggaran = 0;
-    let waktuTerakhir = 0;
-    let sisaDetik = DURASI_MENIT * 60;
-    let timerInterval = null;
+    let namaSiswa = "", kelasSiswa = "";
+    let ujianAktif = false, terkunci = false, modeKeluar = false;
+    let jumlahPelanggaran = 0, waktuTerakhir = 0;
+    let sisaDetik = DURASI_MENIT * 60, timerInterval = null;
     let passwordPengawas = "12345";
+
+    function terapkanLogo(url) {
+      const target = (url || DEFAULT_LOGO_URL || "").trim();
+      const l1 = document.getElementById("loginLogo");
+      const l2 = document.getElementById("topbarLogo");
+      if (target) {
+        const imgTag = `<img src="${target}" alt="Logo" onerror="this.parentElement.textContent='🕌'" />`;
+        l1.innerHTML = imgTag;
+        l2.innerHTML = imgTag;
+      } else {
+        l1.textContent = "🕌";
+        l2.textContent = "🕌";
+      }
+    }
 
     function sinkronPassword() {
       fetch(`${GAS_WEBAPP_URL}?action=getPassword&t=${Date.now()}`)
         .then(res => res.json())
         .then(data => {
           if (data && data.password) passwordPengawas = String(data.password).trim();
+          if (data && data.logoUrl !== undefined) terapkanLogo(data.logoUrl);
         })
         .catch(() => {});
     }
 
+    terapkanLogo(DEFAULT_LOGO_URL);
     sinkronPassword();
     setInterval(() => { if (ujianAktif) sinkronPassword(); }, 30000);
 
@@ -358,14 +232,12 @@
     function mulaiUjian() {
       namaSiswa = document.getElementById("namaSiswa").value.trim();
       kelasSiswa = document.getElementById("kelasSiswa").value.trim();
-
       if (!namaSiswa) { alert("Silakan isi Nama Lengkap terlebih dahulu!"); return; }
       if (!kelasSiswa) { alert("Silakan pilih Kelas terlebih dahulu!"); return; }
 
       document.getElementById("dispNama").textContent = namaSiswa;
       document.getElementById("dispKelas").textContent = `Kelas ${kelasSiswa} • MTsS Sirojuttholibin`;
       document.getElementById("examFrame").src = LINK_SOAL_UJIAN;
-
       document.getElementById("screenLogin").classList.remove("active");
       document.getElementById("screenExam").classList.add("active");
 
@@ -376,8 +248,7 @@
 
       if ("speechSynthesis" in window) {
         try {
-          const diam = new SpeechSynthesisUtterance("");
-          diam.volume = 0;
+          const diam = new SpeechSynthesisUtterance(""); diam.volume = 0;
           window.speechSynthesis.speak(diam);
         } catch (e) {}
       }
@@ -386,11 +257,7 @@
     function mulaiTimer() {
       updateTampilanTimer();
       timerInterval = setInterval(() => {
-        if (sisaDetik <= 0) {
-          clearInterval(timerInterval);
-          alert("Waktu ujian telah habis!");
-          return;
-        }
+        if (sisaDetik <= 0) { clearInterval(timerInterval); alert("Waktu ujian telah habis!"); return; }
         sisaDetik--;
         updateTampilanTimer();
       }, 1000);
@@ -407,13 +274,10 @@
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(ke >= 3 ? 580 : 820, ctx.currentTime);
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(ke >= 3 ? 580 : 820, ctx.currentTime);
         gain.gain.setValueAtTime(0.3, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 320);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, 320);
       } catch (e) {}
 
       const kalimat = {
@@ -421,15 +285,11 @@
         2: "Peringatan! Anda melakukan pelanggaran kedua.",
         3: "Peringatan! Anda melakukan pelanggaran ketiga. Ujian Anda dikunci."
       };
-      const teks = kalimat[ke] || `Peringatan! Anda melakukan pelanggaran ke ${ke}.`;
-
       if ("speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-          const ucapan = new SpeechSynthesisUtterance(teks);
-          ucapan.lang = "id-ID";
-          ucapan.rate = 0.95;
-          ucapan.volume = 1;
+          const ucapan = new SpeechSynthesisUtterance(kalimat[ke] || `Peringatan! Pelanggaran ke ${ke}.`);
+          ucapan.lang = "id-ID"; ucapan.rate = 0.95; ucapan.volume = 1;
           setTimeout(() => window.speechSynthesis.speak(ucapan), 280);
         } catch (e) {}
       }
@@ -445,87 +305,62 @@
       const status = jumlahPelanggaran >= MAX_PELANGGARAN ? "TERKUNCI (3/3)" : "Peringatan";
       const badge = document.getElementById("dispPelanggaran");
       badge.textContent = `Pelanggaran: ${jumlahPelanggaran}/${MAX_PELANGGARAN}`;
-      if (jumlahPelanggaran >= MAX_PELANGGARAN) {
-        badge.className = "badge badge-lock";
-        terkunci = true;
-      }
+      if (jumlahPelanggaran >= MAX_PELANGGARAN) { badge.className = "badge badge-lock"; terkunci = true; }
 
       bunyikanSuaraPeringatan(jumlahPelanggaran);
 
       fetch(GAS_WEBAPP_URL, {
         method: "POST",
-        body: JSON.stringify({
-          nama: namaSiswa, kelas: kelasSiswa, jenis: jenis,
-          jumlah: jumlahPelanggaran, status: status
-        })
+        body: JSON.stringify({ nama: namaSiswa, kelas: kelasSiswa, jenis, jumlah: jumlahPelanggaran, status })
       }).catch(() => {});
 
       const labelKe = jumlahPelanggaran === 1 ? "PERTAMA" : (jumlahPelanggaran === 2 ? "KEDUA" : "KETIGA");
-
       if (terkunci) {
         modeKeluar = false;
         document.getElementById("overlayWarn").classList.remove("show");
         document.getElementById("lockTitle").textContent = "🔒 UJIAN DIKUNCI";
-        document.getElementById("lockText").textContent =
-          `Anda telah melakukan pelanggaran ${labelKe} (${jenis}). Ujian dikunci otomatis. Panggil pengawas untuk membuka kunci.`;
+        document.getElementById("lockText").textContent = `Anda telah melakukan pelanggaran ${labelKe} (${jenis}). Ujian dikunci otomatis. Panggil pengawas untuk membuka kunci.`;
         document.getElementById("btnBatalKeluar").style.display = "none";
         document.getElementById("passUnlock").value = "";
         document.getElementById("errUnlock").textContent = "";
         document.getElementById("overlayLock").classList.add("show");
       } else {
         document.getElementById("warnTitle").textContent = `⚠️ PELANGGARAN ${labelKe} (${jumlahPelanggaran}/3)`;
-        document.getElementById("warnText").textContent =
-          `Anda melakukan pelanggaran ${labelKe.toLowerCase()}: ${jenis}. Harap tetap berada di halaman ujian.`;
+        document.getElementById("warnText").textContent = `Anda melakukan pelanggaran ${labelKe.toLowerCase()}: ${jenis}. Harap tetap berada di halaman ujian.`;
         document.getElementById("overlayWarn").classList.add("show");
       }
     }
 
-    function tutupPeringatan() {
-      document.getElementById("overlayWarn").classList.remove("show");
-      aktifkanFullscreen();
-    }
+    function tutupPeringatan() { document.getElementById("overlayWarn").classList.remove("show"); aktifkanFullscreen(); }
 
     function mintaKeluar() {
       modeKeluar = true;
       document.getElementById("errUnlock").textContent = "";
       document.getElementById("passUnlock").value = "";
       document.getElementById("lockTitle").textContent = "🚪 KELUAR DARI UJIAN";
-      document.getElementById("lockText").textContent =
-        "Masukkan password pengawas untuk keluar dari aplikasi.";
+      document.getElementById("lockText").textContent = "Masukkan password pengawas untuk keluar dari aplikasi.";
       document.getElementById("btnBatalKeluar").style.display = "block";
       document.getElementById("overlayLock").classList.add("show");
       sinkronPassword();
     }
 
-    function batalKeluar() {
-      modeKeluar = false;
-      document.getElementById("overlayLock").classList.remove("show");
-      aktifkanFullscreen();
-    }
+    function batalKeluar() { modeKeluar = false; document.getElementById("overlayLock").classList.remove("show"); aktifkanFullscreen(); }
 
     function cekPasswordUnlock() {
       const input = document.getElementById("passUnlock").value.trim();
       const err = document.getElementById("errUnlock");
-
       if (!input) { err.textContent = "Password wajib diisi!"; return; }
 
       if (input === passwordPengawas) {
         err.textContent = "";
         document.getElementById("overlayLock").classList.remove("show");
-
         if (terkunci) {
-          terkunci = false;
-          jumlahPelanggaran = 0;
+          terkunci = false; jumlahPelanggaran = 0;
           const badge = document.getElementById("dispPelanggaran");
-          badge.textContent = `Pelanggaran: 0/${MAX_PELANGGARAN}`;
-          badge.className = "badge badge-warn";
-          modeKeluar = false;
-          aktifkanFullscreen();
+          badge.textContent = `Pelanggaran: 0/${MAX_PELANGGARAN}`; badge.className = "badge badge-warn";
+          modeKeluar = false; aktifkanFullscreen();
         } else if (modeKeluar) {
-          modeKeluar = false;
-          ujianAktif = false;
-          clearInterval(timerInterval);
-
+          modeKeluar = false; ujianAktif = false; clearInterval(timerInterval);
           if (window.AndroidApp && typeof window.AndroidApp.keluarAplikasi === "function") {
             window.AndroidApp.keluarAplikasi();
           } else {
@@ -536,30 +371,16 @@
             document.getElementById("kelasSiswa").value = "";
             if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
           }
-        } else {
-          aktifkanFullscreen();
-        }
+        } else { aktifkanFullscreen(); }
       } else {
         err.textContent = "Password pengawas salah!";
         sinkronPassword();
       }
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) catatPelanggaran("Membuka Tab / Aplikasi Lain");
-    });
-    window.addEventListener("blur", () => {
-      setTimeout(() => {
-        if (ujianAktif && (document.hidden || !document.hasFocus())) {
-          catatPelanggaran("Keluar dari Fokus Layar Ujian");
-        }
-      }, 300);
-    });
-    document.addEventListener("fullscreenchange", () => {
-      if (ujianAktif && !document.fullscreenElement) {
-        catatPelanggaran("Keluar dari Layar Penuh");
-      }
-    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) catatPelanggaran("Membuka Tab / Aplikasi Lain"); });
+    window.addEventListener("blur", () => { setTimeout(() => { if (ujianAktif && (document.hidden || !document.hasFocus())) catatPelanggaran("Keluar dari Fokus Layar Ujian"); }, 300); });
+    document.addEventListener("fullscreenchange", () => { if (ujianAktif && !document.fullscreenElement) catatPelanggaran("Keluar dari Layar Penuh"); });
   </script>
 </body>
 </html>
