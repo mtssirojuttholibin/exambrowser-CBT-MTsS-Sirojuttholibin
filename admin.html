@@ -11,7 +11,6 @@
       --kemenag-light: #10b981;
       --gold: #d97706;
       --gold-light: #fbbf24;
-      --bg: #f0fdf4;
       --card: #ffffff;
       --border: #d1fae5;
       --text: #0f172a;
@@ -30,62 +29,36 @@
     }
     .container { max-width: 1120px; margin: 0 auto; }
     .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
       background: linear-gradient(135deg, var(--kemenag-dark) 0%, var(--kemenag-main) 100%);
-      color: #ffffff;
-      padding: 20px 24px;
-      border-radius: 18px;
-      margin-bottom: 18px;
+      color: #ffffff; padding: 20px 24px; border-radius: 18px; margin-bottom: 18px;
       border-bottom: 4px solid var(--gold-light);
       box-shadow: 0 12px 28px rgba(6, 78, 59, 0.18);
     }
     .header-left { display: flex; align-items: center; gap: 14px; }
     .emblem {
-      width: 50px; height: 50px; border-radius: 14px;
-      background: rgba(255,255,255,0.14);
+      width: 54px; height: 54px; border-radius: 14px;
+      background: rgba(255,255,255,0.16);
       border: 2px solid rgba(251,191,36,0.75);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.6rem; overflow: hidden; flex-shrink: 0;
     }
-    .instansi {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fef08a;
-      font-weight: 700;
-    }
+    .emblem img { width: 100%; height: 100%; object-fit: contain; padding: 3px; background: rgba(255,255,255,0.92); }
+    .instansi { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fef08a; font-weight: 700; }
     .header h1 { margin: 2px 0 0; font-size: 1.25rem; }
     .header-sub { color: #d1fae5; font-size: 0.82rem; margin-top: 2px; }
     .live-badge {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fef08a;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      color: #fef08a; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; animation: pulse 1.2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
 
-    .grid-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--kemenag-main);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--kemenag-main);
+      border-radius: 14px; padding: 16px 18px; box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
     }
     .stat-card.gold { border-left-color: var(--gold); }
     .stat-card.danger { border-left-color: var(--danger); }
@@ -93,45 +66,37 @@
     .stat-value { font-size: 1.7rem; font-weight: 800; color: var(--kemenag-dark); }
 
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 6px 16px rgba(6, 78, 59, 0.06);
     }
     .panel h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--kemenag-dark); }
     .row-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     input, select, button {
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 0.9rem;
+      padding: 10px 13px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #f8fafc; color: var(--text); font-size: 0.9rem;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--kemenag-main);
-      background: #ffffff;
-    }
+    input:focus, select:focus { outline: none; border-color: var(--kemenag-main); background: #ffffff; }
     button { cursor: pointer; font-weight: 700; border: none; transition: 0.2s; }
     button:hover { filter: brightness(1.06); }
     .btn-primary { background: var(--kemenag-main); color: #ffffff; }
     .btn-success { background: linear-gradient(135deg, var(--kemenag-main), var(--kemenag-dark)); color: #ffffff; }
     .btn-danger { background: var(--danger); color: #ffffff; }
     .btn-warning { background: var(--gold-light); color: #451a03; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
     .msg { margin-top: 10px; font-size: 0.88rem; font-weight: 600; min-height: 20px; }
+
+    .logo-preview {
+      width: 58px; height: 58px; border-radius: 12px;
+      border: 1.5px dashed #94a3b8; background: #f8fafc;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-size: 1.4rem;
+    }
+    .logo-preview img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
 
     .table-wrap { overflow-x: auto; margin-top: 14px; border-radius: 12px; border: 1px solid #e2e8f0; }
     table { width: 100%; border-collapse: collapse; min-width: 650px; }
     th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
-    th {
-      background: #ecfdf5;
-      color: var(--kemenag-dark);
-      font-weight: 700;
-      border-bottom: 2px solid #a7f3d0;
-    }
+    th { background: #ecfdf5; color: var(--kemenag-dark); font-weight: 700; border-bottom: 2px solid #a7f3d0; }
     tbody tr:hover { background: #f8fafc; }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
     .badge-warn { background: #fef3c7; color: #92400e; }
@@ -146,7 +111,7 @@
   <div class="container">
     <div class="header">
       <div class="header-left">
-        <div class="emblem">🕌</div>
+        <div class="emblem" id="headerLogo">🕌</div>
         <div>
           <div class="instansi">Kementerian Agama Kab. Kuantan Singingi</div>
           <h1>Admin Monitor Live Ujian</h1>
@@ -160,27 +125,24 @@
     </div>
 
     <div class="grid-stats">
-      <div class="stat-card">
-        <div class="stat-label">Total Pelanggaran Tercatat</div>
-        <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card danger">
-        <div class="stat-label">Siswa Terkunci (3/3)</div>
-        <div class="stat-value" id="statLocked" style="color: #dc2626;">0</div>
-      </div>
-      <div class="stat-card gold">
-        <div class="stat-label">Password Pengawas Aktif</div>
-        <div class="stat-value" id="statPass" style="color: #b45309;">-</div>
-      </div>
+      <div class="stat-card"><div class="stat-label">Total Pelanggaran Tercatat</div><div class="stat-value" id="statTotal">0</div></div>
+      <div class="stat-card danger"><div class="stat-label">Siswa Terkunci (3/3)</div><div class="stat-value" id="statLocked" style="color: #dc2626;">0</div></div>
+      <div class="stat-card gold"><div class="stat-label">Password Pengawas Aktif</div><div class="stat-value" id="statPass" style="color: #b45309;">-</div></div>
     </div>
 
     <div class="panel">
-      <h2>🔑 Kelola Password Pengawas</h2>
-      <div class="row-controls">
+      <h2>🔑 Kelola Password & Logo Madrasah</h2>
+      <div class="row-controls" style="margin-bottom: 12px;">
         <input type="password" id="pinAdmin" placeholder="Masukkan PIN Admin" style="width: 190px;" />
         <input type="text" id="passBaru" placeholder="Password Pengawas Baru" style="width: 220px;" />
         <button class="btn-success" onclick="simpanPassword()">Simpan Password Baru</button>
         <button class="btn-danger" onclick="hapusSemuaLog()">Hapus Semua Log</button>
+      </div>
+      <div class="row-controls" style="padding-top: 12px; border-top: 1px dashed #cbd5e1;">
+        <div class="logo-preview" id="previewLogo">🕌</div>
+        <input type="file" id="inputLogo" accept="image/*" style="max-width: 260px;" />
+        <button class="btn-primary" onclick="uploadLogo()">🖼️ Upload & Pasang Logo</button>
+        <button class="btn-secondary" onclick="resetLogo()">Reset Ikon</button>
       </div>
       <div class="msg" id="pesanAdmin"></div>
     </div>
@@ -192,12 +154,9 @@
           <input type="text" id="cariNama" placeholder="Cari nama siswa..." oninput="renderTabel()" />
           <select id="filterKelas" onchange="renderTabel()">
             <option value="">Semua Kelas</option>
-            <option value="VII.1">VII.1</option>
-            <option value="VII.2">VII.2</option>
-            <option value="VIII.1">VIII.1</option>
-            <option value="VIII.2">VIII.2</option>
-            <option value="IX.1">IX.1</option>
-            <option value="IX.2">IX.2</option>
+            <option value="VII.1">VII.1</option><option value="VII.2">VII.2</option>
+            <option value="VIII.1">VIII.1</option><option value="VIII.2">VIII.2</option>
+            <option value="IX.1">IX.1</option><option value="IX.2">IX.2</option>
           </select>
           <button class="btn-primary" onclick="ambilLog()">🔄 Segarkan</button>
         </div>
@@ -206,18 +165,9 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th>Waktu (WIB)</th>
-              <th>Nama Siswa</th>
-              <th>Kelas</th>
-              <th>Jenis Pelanggaran</th>
-              <th>Ke-</th>
-              <th>Status</th>
-            </tr>
+            <tr><th>Waktu (WIB)</th><th>Nama Siswa</th><th>Kelas</th><th>Jenis Pelanggaran</th><th>Ke-</th><th>Status</th></tr>
           </thead>
-          <tbody id="tabelLog">
-            <tr><td colspan="6" class="empty">Memuat data live...</td></tr>
-          </tbody>
+          <tbody id="tabelLog"><tr><td colspan="6" class="empty">Memuat data live...</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -226,11 +176,26 @@
   </div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbya3v51YvKJ2bNLegvRoXJUD9RcY30RQWFxCZWOBqFX3IKgpzc_sW07LB-q-1K6Wfgv/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwMHoK7MMgNASFH5hu9waqdHhQNkXPyxlrItn-NmikjsOuxQ4vC_21DLTwefnFKCDNp/exec";
 
     let semuaLog = [];
     let totalSebelumnya = null;
     let soundAktif = false;
+    let logoSaatIni = "";
+
+    function tampilkanLogo(base64) {
+      logoSaatIni = base64 || "";
+      const hLogo = document.getElementById("headerLogo");
+      const pLogo = document.getElementById("previewLogo");
+      if (logoSaatIni) {
+        const imgTag = `<img src="${logoSaatIni}" alt="Logo" />`;
+        hLogo.innerHTML = imgTag;
+        pLogo.innerHTML = imgTag;
+      } else {
+        hLogo.textContent = "🕌";
+        pLogo.textContent = "🕌";
+      }
+    }
 
     function playAlarm() {
       if (!soundAktif) return;
@@ -238,27 +203,19 @@
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(880, ctx.currentTime);
         gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, 350);
       } catch (e) {}
     }
 
     function toggleSound() {
       soundAktif = !soundAktif;
       const btn = document.getElementById("btnSound");
-      if (soundAktif) {
-        btn.textContent = "🔊 Alarm: AKTIF";
-        btn.className = "btn-primary";
-        playAlarm();
-      } else {
-        btn.textContent = "🔇 Aktifkan Alarm";
-        btn.className = "btn-warning";
-      }
+      btn.textContent = soundAktif ? "🔊 Alarm: AKTIF" : "🔇 Aktifkan Alarm";
+      btn.className = soundAktif ? "btn-primary" : "btn-warning";
+      if (soundAktif) playAlarm();
     }
 
     async function ambilLog() {
@@ -269,15 +226,17 @@
 
         document.getElementById("statTotal").textContent = data.total;
         document.getElementById("statPass").textContent = data.password || "-";
+        if (data.logo !== undefined && data.logo !== logoSaatIni) {
+          tampilkanLogo(data.logo);
+        }
 
         const adaBaru = totalSebelumnya !== null && data.total > totalSebelumnya;
         totalSebelumnya = data.total;
         semuaLog = data.logs || [];
 
-        const terkunci = semuaLog.filter(x =>
+        document.getElementById("statLocked").textContent = semuaLog.filter(x =>
           String(x.status).toUpperCase().includes("KUNCI") || x.jumlah >= 3
         ).length;
-        document.getElementById("statLocked").textContent = terkunci;
 
         renderTabel(adaBaru);
         if (adaBaru) playAlarm();
@@ -289,11 +248,9 @@
       const q = document.getElementById("cariNama").value.trim().toLowerCase();
       const kls = document.getElementById("filterKelas").value;
 
-      const filtered = semuaLog.filter(item => {
-        const cocokNama = !q || item.nama.toLowerCase().includes(q);
-        const cocokKelas = !kls || item.kelas === kls;
-        return cocokNama && cocokKelas;
-      });
+      const filtered = semuaLog.filter(item =>
+        (!q || item.nama.toLowerCase().includes(q)) && (!kls || item.kelas === kls)
+      );
 
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada pelanggaran tercatat.</td></tr>';
@@ -302,92 +259,125 @@
 
       tbody.innerHTML = filtered.map((item, idx) => {
         const isLocked = String(item.status).toUpperCase().includes("KUNCI") || item.jumlah >= 3;
-        const badgeClass = isLocked ? "badge badge-lock" : "badge badge-warn";
-        const rowClass = (highlightTerbaru && idx === 0) ? "new-row" : "";
         return `
-          <tr class="${rowClass}">
+          <tr class="${highlightTerbaru && idx === 0 ? "new-row" : ""}">
             <td>${escapeHtml(item.waktu)}</td>
             <td><strong>${escapeHtml(item.nama)}</strong></td>
             <td>${escapeHtml(item.kelas)}</td>
             <td>${escapeHtml(item.jenis)}</td>
             <td>${item.jumlah}/3</td>
-            <td><span class="${badgeClass}">${escapeHtml(item.status)}</span></td>
-          </tr>
-        `;
+            <td><span class="badge ${isLocked ? "badge-lock" : "badge-warn"}">${escapeHtml(item.status)}</span></td>
+          </tr>`;
       }).join("");
+    }
+
+    // Kompres gambar di browser agar ringan & selalu muat di Google Sheets
+    function kompresGambar(file, maxDim = 180) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+              else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            let hasil = canvas.toDataURL("image/webp", 0.72);
+            if (hasil.length > 42000) hasil = canvas.toDataURL("image/jpeg", 0.6);
+            resolve(hasil);
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadLogo() {
+      const pin = document.getElementById("pinAdmin").value.trim();
+      const fileInput = document.getElementById("inputLogo");
+      const msg = document.getElementById("pesanAdmin");
+
+      if (!pin) { msg.style.color = "#b45309"; msg.textContent = "Masukkan PIN Admin dulu!"; return; }
+      if (!fileInput.files || !fileInput.files[0]) { msg.style.color = "#b45309"; msg.textContent = "Pilih file gambar logo terlebih dahulu!"; return; }
+
+      msg.style.color = "#475569"; msg.textContent = "Mengompres & mengunggah logo...";
+      try {
+        const base64 = await kompresGambar(fileInput.files[0], 180);
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "updateLogo", pin, logo: base64 })
+        });
+        const data = await res.json();
+        msg.style.color = data.result === "success" ? "#047857" : "#dc2626";
+        msg.textContent = (data.result === "success" ? "✅ " : "❌ ") + (data.message || "Gagal upload logo.");
+        if (data.result === "success") { tampilkanLogo(base64); fileInput.value = ""; }
+      } catch (e) {
+        msg.style.color = "#dc2626"; msg.textContent = "❌ Gagal mengunggah logo.";
+      }
+    }
+
+    async function resetLogo() {
+      const pin = document.getElementById("pinAdmin").value.trim();
+      const msg = document.getElementById("pesanAdmin");
+      if (!pin) { msg.style.color = "#b45309"; msg.textContent = "Masukkan PIN Admin dulu!"; return; }
+      if (!confirm("Kembalikan logo ke ikon standar?")) return;
+      try {
+        const res = await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "updateLogo", pin, logo: "" })
+        });
+        const data = await res.json();
+        msg.style.color = data.result === "success" ? "#047857" : "#dc2626";
+        msg.textContent = (data.result === "success" ? "✅ " : "❌ ") + (data.message || "Gagal reset logo.");
+        if (data.result === "success") tampilkanLogo("");
+      } catch (e) {
+        msg.style.color = "#dc2626"; msg.textContent = "❌ Gagal terhubung ke Apps Script.";
+      }
     }
 
     async function simpanPassword() {
       const pin = document.getElementById("pinAdmin").value.trim();
       const passwordBaru = document.getElementById("passBaru").value.trim();
       const msg = document.getElementById("pesanAdmin");
-
-      if (!pin || !passwordBaru) {
-        msg.style.color = "#b45309";
-        msg.textContent = "PIN Admin dan Password Baru wajib diisi!";
-        return;
-      }
-
-      msg.style.color = "#475569";
-      msg.textContent = "Menyimpan password...";
-
+      if (!pin || !passwordBaru) { msg.style.color = "#b45309"; msg.textContent = "PIN Admin dan Password Baru wajib diisi!"; return; }
+      msg.style.color = "#475569"; msg.textContent = "Menyimpan password...";
       try {
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           body: JSON.stringify({ action: "updatePassword", pin, passwordBaru })
         });
         const data = await res.json();
-        if (data.result === "success") {
-          msg.style.color = "#047857";
-          msg.textContent = "✅ " + data.message;
-          document.getElementById("passBaru").value = "";
-          ambilLog();
-        } else {
-          msg.style.color = "#dc2626";
-          msg.textContent = "❌ " + (data.message || "Gagal menyimpan.");
-        }
-      } catch (e) {
-        msg.style.color = "#dc2626";
-        msg.textContent = "❌ Gagal terhubung ke Apps Script.";
-      }
+        msg.style.color = data.result === "success" ? "#047857" : "#dc2626";
+        msg.textContent = (data.result === "success" ? "✅ " : "❌ ") + (data.message || "Gagal menyimpan.");
+        if (data.result === "success") { document.getElementById("passBaru").value = ""; ambilLog(); }
+      } catch (e) { msg.style.color = "#dc2626"; msg.textContent = "❌ Gagal terhubung ke Apps Script."; }
     }
 
     async function hapusSemuaLog() {
       const pin = document.getElementById("pinAdmin").value.trim();
       const msg = document.getElementById("pesanAdmin");
-
-      if (!pin) {
-        msg.style.color = "#b45309";
-        msg.textContent = "Masukkan PIN Admin dulu sebelum menghapus log!";
-        return;
-      }
+      if (!pin) { msg.style.color = "#b45309"; msg.textContent = "Masukkan PIN Admin dulu sebelum menghapus log!"; return; }
       if (!confirm("Yakin ingin menghapus SEMUA riwayat pelanggaran?")) return;
-
       try {
         const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
           body: JSON.stringify({ action: "clearLogs", pin })
         });
         const data = await res.json();
-        if (data.result === "success") {
-          msg.style.color = "#047857";
-          msg.textContent = "✅ " + data.message;
-          totalSebelumnya = 0;
-          ambilLog();
-        } else {
-          msg.style.color = "#dc2626";
-          msg.textContent = "❌ " + (data.message || "PIN Admin salah!");
-        }
-      } catch (e) {
-        msg.style.color = "#dc2626";
-        msg.textContent = "❌ Gagal terhubung ke Apps Script.";
-      }
+        msg.style.color = data.result === "success" ? "#047857" : "#dc2626";
+        msg.textContent = (data.result === "success" ? "✅ " : "❌ ") + (data.message || "PIN Admin salah!");
+        if (data.result === "success") { totalSebelumnya = 0; ambilLog(); }
+      } catch (e) { msg.style.color = "#dc2626"; msg.textContent = "❌ Gagal terhubung ke Apps Script."; }
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     ambilLog();
